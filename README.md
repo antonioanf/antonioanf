@@ -1,75 +1,99 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0d1117,50:1f3a5f,100:1f6feb&section=header&text=Antonio%20Angelo&fontColor=ffffff&fontSize=48&fontAlignY=36&desc=Desenvolvedor%20Front-end&descSize=20&descAlignY=58" width="100%" alt="Antonio Angelo - Desenvolvedor Front-end" />
+Quero criar o README do meu perfil do GitHub (usuário: antonioanf) no estilo "terminal cinematográfico": cada seção é um card SVG animado, com tema AZUL. Não copie nenhum perfil existente; crie um design próprio.
 
-<div align="center">
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+0. ESTRUTURA DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Crie uma pasta nova (fora do portfólio), ex.: C:\Projetos\antonioanf, que será o repositório especial antonioanf/antonioanf (o README dele aparece no perfil).
+- Estrutura:
+  README.md
+  assets/            → SVGs gerados (header, about, stack, stats, streak, languages, projects, links, push)
+  scripts/gerar.mjs  → script Node que busca os dados na API do GitHub e gera os SVGs
+  .github/workflows/atualizar.yml → GitHub Action que roda o script todo dia e faz commit dos SVGs
+- Os SVGs são independentes (sem JS, porque o GitHub não executa script): animações só com CSS dentro do SVG (@keyframes) ou SMIL. Todos com largura 840, fundo próprio e cantos arredondados.
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=640&lines=Desenvolvedor+Front-end+%26+Full+Stack;React+%7C+Next.js+%7C+TypeScript;Interfaces+modernas%2C+r%C3%A1pidas+e+acess%C3%ADveis" alt="Typing SVG" />
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PALETA E ESTILO (AZUL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Fundo dos cards: #070b14, borda 1px #13233f, rx 14.
+- Azul principal: #2563eb; azul claro: #60a5fa; azul escuro: #1e3a8a; ciano de destaque (pouco): #38bdf8.
+- Texto: #e2e8f0; texto secundário: #64748b.
+- Fonte mono: "JetBrains Mono", "Fira Code", monospace (com fallback).
+- Cabeçalho de cada card: um quadradinho azul + título em negrito + um "comando" em cinza ao lado, ex.: "■ about  git log --graph".
+- Elementos em "pixels/blocos" (quadrados de 8–10px com gap de 2px) como linguagem visual.
+- Brilho sutil: um gradiente radial azul muito fraco no fundo de cada card.
 
-<br/>
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. SEÇÕES (cada uma um SVG em assets/)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+a) header.svg — Nome em pixel art
+   - "ANTONIO" grande, montado com blocos azuis (fonte bitmap 5x7 desenhada em código), com animação de os blocos "acenderem" da esquerda para a direita e um leve brilho pulsando.
+   - Abaixo, em mono: "Full Stack Developer · foco em Front-end · Paraíba, Brasil" e um cursor piscando.
+   - Opcional: um retrato em pixel art à esquerda, gerado a partir da minha foto (vou colocar em assets/foto.jpg). Converta para 48x48 blocos em tons de azul (duotone #0b1220 → #60a5fa). Se a foto não existir, gere só o nome.
 
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-antoniof--portfolio.vercel.app-1f6feb?style=for-the-badge&logo=vercel&logoColor=white)](https://antoniof-portfolio.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-antonioanf-30363d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonioanf)
+b) about.svg — "■ about  git log --graph"
+   - Uma linha do tempo vertical azul com commits (hash curto em #64748b, "(HEAD → main)" em azul claro no primeiro). Cada linha aparece digitando, em sequência:
+     • (HEAD → main) portfólio novo no ar, com React, TypeScript e foco em UI/UX
+     • construindo o CIDUP em equipe: plataforma de denúncias urbanas
+     • desenvolvi o site e o painel do Grupo Klér Carvalho
+     • criando convites digitais interativos com animações
+     • formado em Análise e Desenvolvimento de Sistemas (UNIFIP)
+     • init: desenvolvedor full stack, Paraíba
+   - À direita de cada linha, a data relativa em cinza (ex.: "dez 2026", "2026", "2024").
 
-</div>
+c) stack.svg — "■ stack  ls ~/stack | wc -l  N"
+   - Grade de tiles (cards pequenos escuros com borda azul fina) com o ícone e o nome de cada tecnologia, aparecendo em cascata. Ícones: use os SVGs oficiais do Simple Icons (pacote npm simple-icons), embutidos no SVG final, cada um na cor da marca (no hover não funciona no GitHub, então use a cor original direto).
+   - Ordem (front-end primeiro): TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, HTML5, CSS3, Figma, Node.js, Django, PostgreSQL, Supabase, Docker, Redis, Git, GitHub Actions, Vercel, Linux.
+   - N = quantidade de itens, calculado no script.
 
----
+d) stats.svg — "■ stats"
+   - Gráfico de barras em blocos azuis empilhados, que sobem animando: commits (ano), PRs, issues, stars, repos. O número fica em cima de cada barra.
 
-```bash
-antonio@dev:~$ whoami
-Antonio Angelo · Desenvolvedor Front-end, com atuação Full Stack
+e) languages.svg — "■ languages"
+   - Grade 10x10 de quadradinhos (waffle chart) preenchida em tons de azul conforme a porcentagem de cada linguagem nos meus repositórios, com legenda à direita (nome + %).
 
-antonio@dev:~$ cat foco
-React  Next.js  TypeScript  Tailwind CSS
-```
+f) streak.svg — "■ streak"
+   - Calendário de contribuições do último ano (semanas x dias, Jan–Dez, Seg/Qua/Sex) com 5 tons de azul (#0d1626 → #1e3a8a → #2563eb → #60a5fa → #bfdbfe), onde os quadrados acendem em onda.
+   - À direita: total de contribuições no ano, sequência atual e maior sequência (com datas).
 
-## 👨‍💻 Sobre
+g) projects.svg — "■ projects  gh repo list --pinned"
+   - Cards em 2 colunas: nome do repositório em azul claro + selo "Public", descrição curta e linguagens/tecnologias em chips. Projetos:
+     • antonio-portfolio — "Meu portfólio: React, TypeScript, PT/EN e tema claro/escuro." (TypeScript, React, Tailwind, Vite)
+     • cidup — "Plataforma para registrar e acompanhar denúncias urbanas (em equipe)." (TypeScript, React, Supabase, PostgreSQL)
+     • convite-borboleta / convite-marvel — "Convites digitais interativos com animações e confirmação pelo WhatsApp." (React, TypeScript, Framer Motion)
+     • (deixe um 4º slot configurável no topo do script)
 
-Sou **formado em Análise e Desenvolvimento de Sistemas** e trabalho com **desenvolvimento front-end**, com atuação **Full Stack**. Meu foco é criar interfaces modernas, rápidas e bem estruturadas, que unem boa experiência de uso e código organizado.
+h) links.svg — botões em linha: Portfólio, LinkedIn, GitHub, E-mail (ícone + nome, borda azul). No README, cada botão é uma imagem separada envolvida em link:
+     Portfólio: https://antoniof-portfolio.vercel.app
+     LinkedIn: https://www.linkedin.com/in/antonioanf
+     E-mail: mailto:antonioangelo2703@gmail.com
 
-- 🎨 Interfaces **responsivas** e **acessíveis**, do mobile ao desktop
-- ⚛️ Componentização e arquitetura de front-end com **React** e **Next.js**
-- 🚀 Performance e boas práticas de renderização (**SSR/SSG**)
-- 🧩 Estilização consistente com **Tailwind CSS** e código tipado com **TypeScript**
-- 🔌 Integração das interfaces com APIs e back-end em **Django**
+i) push.svg — rodapé
+   - "$ git push origin main", depois "Writing objects: 100% (X/X), done." com uma barra de progresso em blocos azuis que enche em loop.
 
-## 🛠️ Stack
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. DADOS (scripts/gerar.mjs)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Use a API GraphQL do GitHub (contributionsCollection, repositories, languages, pullRequests, issues, stargazers) com o token em process.env.GH_TOKEN.
+- Tudo configurável num objeto no topo do arquivo: usuário, textos do about, lista da stack, projetos e links.
+- Se não houver token (rodando local sem configurar), gere com dados de exemplo e avise no console.
+- Escreva os SVGs em assets/.
 
-<div align="center">
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. GITHUB ACTION (.github/workflows/atualizar.yml)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Roda todo dia às 06:00 UTC, em push na main e manualmente (workflow_dispatch).
+- Instala Node 20, roda `node scripts/gerar.mjs` com GH_TOKEN vindo de secrets.GH_TOKEN e faz commit dos SVGs só se houver mudança.
+- Permissions: contents: write.
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,html,css,python,django,postgres,docker,redis,supabase,linux,cloudflare,githubactions,vercel,git,github,postman&theme=dark&perline=10" alt="Tecnologias" />
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. README.md
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Só imagens centralizadas, nesta ordem: header, about, stack, stats + languages (lado a lado em telas grandes), streak, projects (cada card de projeto clicável para o repositório), links e push.
+- Use <picture> com a mesma imagem (o tema é sempre escuro) e alt text descritivo em cada imagem, para acessibilidade.
 
-<br/><br/>
-
-![Django REST Framework](https://img.shields.io/badge/Django%20REST%20Framework-1f6feb?style=flat-square&logo=django&logoColor=white)
-![Celery](https://img.shields.io/badge/Celery-30363d?style=flat-square&logo=celery&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-1f6feb?style=flat-square&logo=jsonwebtokens&logoColor=white)
-![OpenAPI](https://img.shields.io/badge/OpenAPI-30363d?style=flat-square&logo=openapiinitiative&logoColor=white)
-![REST APIs](https://img.shields.io/badge/REST%20APIs-1f6feb?style=flat-square)
-
-</div>
-
-| Área | Tecnologias |
-| :-- | :-- |
-| **Front-end** | React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3 |
-| **Back-end** | Python, Django, Django REST Framework, REST APIs, JWT, Celery, Redis |
-| **Banco de dados** | PostgreSQL, Supabase |
-| **Infraestrutura** | Docker, Linux, VPS, Cloudflare Workers, GitHub Actions, Vercel |
-| **Ferramentas** | Git, GitHub, Postman, OpenAPI |
-
-## 📊 Estatísticas
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=antonioanf&show_icons=true&locale=pt-br&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=1f6feb&border_color=30363d" alt="Estatísticas do GitHub" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=antonioanf&layout=compact&locale=pt-br&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&border_color=30363d" alt="Linguagens mais usadas" />
-
-<br/>
-
-<img src="https://streak-stats.demolab.com?user=antonioanf&locale=pt_BR&background=0D1117&ring=1F6FEB&fire=58A6FF&currStreakLabel=58A6FF&currStreakNum=C9D1D9&sideLabels=C9D1D9&sideNums=C9D1D9&dates=8B949E&stroke=30363D&border=30363D" alt="Sequência de contribuições" />
-
-<br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=antonioanf&bg_color=0d1117&color=58a6ff&line=1f6feb&point=c9d1d9&area=true&area_color=1f6feb&hide_border=true&custom_title=Gr%C3%A1fico%20de%20contribui%C3%A7%C3%B5es" alt="Gráfico de contribuições" />
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:1f6feb,50:1f3a5f,100:0d1117&section=footer&reversal=true" width="100%" alt="" />
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. NO FIM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Rode o script localmente e me mostre os SVGs gerados (abra num navegador para eu ver as animações).
+- Me passe o passo a passo para: criar o repositório antonioanf/antonioanf no GitHub, criar o token (Personal Access Token com permissão read:user e repo de leitura) e salvar como secret GH_TOKEN, e fazer o primeiro push.
+- Não faça push sozinho.
